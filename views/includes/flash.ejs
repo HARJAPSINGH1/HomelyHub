@@ -1,0 +1,25 @@
+<!-- Step-by-step:
+User hits route: in which we render a ejs file
+Express:
+goes to views/
+finds ejs file
+Before rendering:
+res.locals.success
+res.locals.error
+(from your middleware)
+EJS runs:
+runs this code file for flash -->
+
+<% if(success && success.length){ %> 
+    <div class="alert alert-success alert-dismissible fade show col-6 offset-3 mt-1" role="alert">
+        <%= success %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+<% } %>
+
+<% if(error && error.length){ %> 
+    <div class="alert alert-danger alert-dismissible fade show col-6 offset-3 mt-1" role="alert">
+        <%= error %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+<% } %>

@@ -1,0 +1,39 @@
+<% layout("layouts/boilerplate") %>
+
+<div class="row mt-3 container-fluid justify-content-centre">
+    <div class="col-8 offset-1 ">
+        <h3>Edit the listing</h3>
+        <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" class="needs-validation" novalidate enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="title" class="form-label">Title</label>
+                <input type="text" name="listing[title]" value="<%= listing.title %>" class="form-control" required>
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea name="listing[description]" class="form-control" required><%= listing.description %></textarea>
+            </div>
+            <div class="mb-3">
+                Original Listing image <br>
+                <img src="<%= originalImageurl %>"" style="width:200px; height:150px;">
+            </div>
+            <div class="mb-3">
+                <label for="image" class="form-label">Upload new image</label>
+                <input type="file" name="listing[image]" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label for="price" class="form-label">Price</label>
+                <input name="listing[price]" value="<%= listing.price %>" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="location" class="form-label">Location</label>
+                <input type="text" name="listing[location]" value="<%= listing.location %>" class="form-control" required>
+            </div>
+            <input type="hidden" name="lat" value="<%= listing.geometry.coordinates[1] %>">
+            <input type="hidden" name="lng" value="<%= listing.geometry.coordinates[0] %>">
+            <div class="mb-3">
+                <label for="country" class="form-label">Country</label>
+                <input type="text" name="listing[country]" value="<%= listing.country %>" class="form-control" required>
+            </div>
+            <button class="btn btn-dark edit-btn">Edit</button>
+        </form>
+    </div>
+</div>
