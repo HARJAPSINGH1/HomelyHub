@@ -54,10 +54,17 @@
     }
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 400px) {
         .tax-toggle {
             transform: scale(0.8);
+            height: 70px;
         }
+    }
+
+    @media (max-width: 575px) {
+    .listing-card {
+        margin: 0 5px;
+    }
     }
 </style>
 
@@ -111,26 +118,28 @@
     <button>Create New Listing</button>
 </form> -->
 
-<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mb-2 mt-3">
-    <% for(let listing of allListings){ %>
-    <a href="/listings/<%= listing._id %>" class="listing-link">
-        <div class="card col listing-card">
-            <img src=" <%= listing.image.url %>" class="card-img-top" alt="listing_image" style="height: 20rem;">
-            <div class="card-img-overlay"></div>
-            <div class="card-body">
-                <!-- <h5 class="card-title">Card title</h5> -->
-                <p class="card-text">
-                    <b><%= listing.title%> </b> <br>
-                    &#8377 <%= listing.price.toLocaleString("en-IN") %> /night
-                    <i class="tax-info">&nbsp; + 18% GST</i>
-                </p>
-                <!-- <a href="#" class="btn btn-primary">Go somewhere</a> -->
+<div class="container">
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mb-2 mt-3">
+        <% for(let listing of allListings){ %>
+        <a href="/listings/<%= listing._id %>" class="listing-link">
+            <div class="card col listing-card">
+                <img src=" <%= listing.image.url %>" class="card-img-top" alt="listing_image" style="height: 20rem;">
+                <div class="card-img-overlay"></div>
+                <div class="card-body">
+                    <!-- <h5 class="card-title">Card title</h5> -->
+                    <p class="card-text">
+                        <b><%= listing.title%> </b> <br>
+                        &#8377 <%= listing.price.toLocaleString("en-IN") %> /night
+                        <i class="tax-info">&nbsp; + 18% GST</i>
+                    </p>
+                    <!-- <a href="#" class="btn btn-primary">Go somewhere</a> -->
+                </div>
             </div>
-        </div>
-    </a>
-    <%} %>
-</div>  
-
+        </a>
+        <%} %>
+    </div> 
+</div>
+ 
 <script>
     let taxSwitch = document.getElementById("switchCheckDefault");
     taxSwitch.addEventListener("click" , () => {
