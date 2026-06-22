@@ -5,7 +5,7 @@
 <style>
     #filters {
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         align-items: center;
     }
 
@@ -33,6 +33,26 @@
         padding-top: 0.7rem;
         margin-bottom: 1rem;
     }
+
+    @media (max-width: 768px) {
+    .filter i {
+        font-size: 1rem;
+    }
+
+    .filter p {
+        font-size: 0.8rem;
+    }
+
+    .filter {
+        width: 70px;
+    }
+    }
+
+    @media (max-width: 768px) {
+    .filter:nth-child(n+5) {
+        display: none;
+    }
+}
 </style>
 
 <!-- <h3 class="mb-3 mt-4 ms-2">All Listings</h3> -->
